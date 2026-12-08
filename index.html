@@ -1,0 +1,80 @@
+            <p>date kita pcaran kapan ya ? ingat ga nihh ?<br><small><i>(Petunjuk: DDMMYYYY)</i></small></p>
+            <input type="password" id="password-input" placeholder="Masukkan password...">
+            <button class="btn-primary" onclick="checkPassword()">Sahkan ❤️</button>
+            <p id="pass-error" class="error-text">Password salah sayang! Cuba ingat balik 😉</p>
+        </div>
+
+        <!-- HALAMAN 3: KOTAK HADIAH -->
+        <div id="page-3" class="page">
+            <div class="gift-box">🎁</div>
+            <h2>Ada yang mau dibilang inih , pasti kepoo yaaa ehe 🫨🤍🤍</h2>
+            <p>Tekan butang di bawah untuk buka hadiah awak ✨</p>
+            <button class="btn-primary" onclick="openFinalSurprise()">Next ➡️</button>
+        </div>
+
+        <!-- HALAMAN 4: UCAPAN AKHIR & GAMBAR LATAR -->
+        <div id="page-4" class="page">
+            <h1>HOLLA MY DEARR!!! 🫨💕</h1>
+            <p style="color: #333; font-weight: 500; text-align: justify;">
+                holla dear , cuma mau bilang aku sayang ama kamu sihh , gatau smpe kapan . ama kmu aja . but srry for my mistake that make u hurt . skit bnget ya ? maaf ya . maapin aku ya . kita kyak semula lgi ya . ya pasti kmu gmau sih . apapun i still love u and it never change . ehe sengja nguji coding sebenrya btw I love you so much loveee! 🫨🤍🤍
+            </p>
+            <div style="background: #ffe5ec; color: #d63384; padding: 8px 15px; border-radius: 20px; font-weight: bold; display: inline-block;">
+                lopee u 🫨🤍🤍
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+
+        // Apabila tekan "Yes" - Tukar halaman & mainkan lagu
+        function startJourney() {
+            music.play().then(() => {
+                musicBtn.style.display = 'block';
+            }).catch(error => {
+                console.log("Autoplay disekat pelayar:", error);
+            });
+            goToPage(2);
+        }
+
+        // Kawalan Play / Pause muzik
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.innerText = '🎵 Pause';
+            } else {
+                music.pause();
+                musicBtn.innerText = '🔇 Play';
+            }
+        }
+
+        // Fungsi tukar halaman
+        function goToPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page-' + pageNumber).classList.add('active');
+        }
+
+        // Apabila tekan butang "No"
+        function showLoveError() {
+            const errorText = document.getElementById('love-error');
+            errorText.style.display = 'block';
+        }
+
+        // Semak kata laluan
+        function checkPassword() {
+            // TUKAR PASSWORD DI SINI
+            const correctPassword = "29062026"; 
+            const input = document.getElementById('password-input').value;
+            const passError = document.getElementById('pass-error');
+
+            if (input === correctPassword) {
+                passError.style.display = 'none';
+                goToPage(3);
+            } else {
+                passError.style.display = 'block';
+            }
+        }
