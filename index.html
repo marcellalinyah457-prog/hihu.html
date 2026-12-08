@@ -40,10 +40,9 @@
             font-size: 14px;
             font-weight: bold;
             cursor: pointer;
-            z-index: 20;
+            z-index: 99;
             display: none;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            width: auto;
         }
 
         .card {
@@ -55,8 +54,7 @@
             width: 100%;
             text-align: center;
             position: relative;
-            z-index: 10;
-            animation: fadeIn 0.6s ease;
+            z-index: 50;
         }
 
         .card.glass-card {
@@ -99,11 +97,7 @@
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            transition: transform 0.2s, background 0.3s;
-        }
-
-        button:hover {
-            transform: scale(1.05);
+            touch-action: manipulation;
         }
 
         .btn-yes, .btn-primary {
@@ -112,18 +106,10 @@
             width: 100%;
         }
 
-        .btn-yes:hover, .btn-primary:hover {
-            background: #b02269;
-        }
-
         .btn-no {
             background: #adb5bd;
             color: white;
             width: 100%;
-        }
-
-        .btn-no:hover {
-            background: #6c757d;
         }
 
         input[type="password"] {
@@ -135,10 +121,6 @@
             text-align: center;
             margin-bottom: 15px;
             outline: none;
-        }
-
-        input[type="password"]:focus {
-            border-color: #d63384;
         }
 
         .error-text {
@@ -162,7 +144,6 @@
 
         .page.active {
             display: block;
-            animation: fadeIn 0.8s ease;
         }
 
         .floating-item {
@@ -171,13 +152,8 @@
             font-size: 28px;
             user-select: none;
             pointer-events: none;
-            z-index: 5;
+            z-index: 10;
             animation: floatUp linear forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes bounce {
@@ -186,14 +162,8 @@
         }
 
         @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-110vh) rotate(360deg);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
         }
     </style>
 </head>
@@ -203,41 +173,41 @@
         <source src="7677595809344588561.mp3" type="audio/mpeg">
     </audio>
 
-    <button id="music-toggle" class="music-btn" onclick="toggleMusic()">🎵 Pause</button>
+    <button id="music-toggle" class="music-btn" type="button">🎵 Pause</button>
 
     <div class="card" id="main-card">
         
-        <!-- HALAMAN 1: WELCOME DEAR & SOALAN -->
+        <!-- HALAMAN 1 -->
         <div id="page-1" class="page active">
             <h1>Welcome dear! 💕</h1>
             <div class="question-box">
                 <p style="font-weight: bold; color: #d63384; margin-bottom: 5px;">Do you love me?</p>
                 <div class="btn-group">
-                    <button class="btn-yes" onclick="startJourney()">Yes 😍</button>
-                    <button class="btn-no" onclick="showLoveError()">No 🙄</button>
+                    <button id="btn-yes" class="btn-yes" type="button">Yes 😍</button>
+                    <button id="btn-no" class="btn-no" type="button">No 🙄</button>
                 </div>
                 <p id="love-error" class="error-text">Error 404: Pilihan 'No' tidak wujud! Sila tekan Yes 😜</p>
             </div>
         </div>
 
-        <!-- HALAMAN 2: MASUKKAN PASSWORD -->
+        <!-- HALAMAN 2 -->
         <div id="page-2" class="page">
             <h2>🔒 Kata Laluan Rahsia</h2>
             <p>date kita pcaran kapan ya ? ingat ga nihh ?<br><small><i>(Petunjuk: DDMMYYYY)</i></small></p>
             <input type="password" id="password-input" placeholder="Masukkan password...">
-            <button class="btn-primary" onclick="checkPassword()">Sahkan ❤️</button>
+            <button id="btn-submit-pass" class="btn-primary" type="button">Sahkan ❤️</button>
             <p id="pass-error" class="error-text">Password salah sayang! Cuba ingat balik 😉</p>
         </div>
 
-        <!-- HALAMAN 3: KOTAK HADIAH -->
+        <!-- HALAMAN 3 -->
         <div id="page-3" class="page">
             <div class="gift-box">🎁</div>
             <h2>Ada yang mau dibilang inih , pasti kepoo yaaa ehe 🤭🤍🤍</h2>
             <p>Tekan butang di bawah untuk buka hadiah awak ✨</p>
-            <button class="btn-primary" onclick="openFinalSurprise()">Next ➡️</button>
+            <button id="btn-next" class="btn-primary" type="button">Next ➡️</button>
         </div>
 
-        <!-- HALAMAN 4: UCAPAN AKHIR & GAMBAR LATAR -->
+        <!-- HALAMAN 4 -->
         <div id="page-4" class="page">
             <h1>HOLLA MY DEARR!!! 😘💕</h1>
             <p style="color: #333; font-weight: 500; text-align: justify;">
@@ -251,70 +221,70 @@
     </div>
 
     <script>
-        const music = document.getElementById('bg-music');
-        const musicBtn = document.getElementById('music-toggle');
+        document.addEventListener("DOMContentLoaded", function() {
+            const music = document.getElementById('bg-music');
+            const musicBtn = document.getElementById('music-toggle');
 
-        function startJourney() {
-            music.play().then(() => {
-                musicBtn.style.display = 'block';
-            }).catch(error => {
-                console.log("Autoplay disekat pelayar:", error);
+            function showPage(num) {
+                document.getElementById('page-1').classList.remove('active');
+                document.getElementById('page-2').classList.remove('active');
+                document.getElementById('page-3').classList.remove('active');
+                document.getElementById('page-4').classList.remove('active');
+                document.getElementById('page-' + num).classList.add('active');
+            }
+
+            // Butang YES
+            document.getElementById('btn-yes').addEventListener('click', function() {
+                try {
+                    music.play().then(() => {
+                        musicBtn.style.display = 'block';
+                    }).catch(() => {});
+                } catch (e) {}
+                showPage(2);
             });
-            goToPage(2);
-        }
 
-        function toggleMusic() {
-            if (music.paused) {
-                music.play();
-                musicBtn.innerText = '🎵 Pause';
-            } else {
-                music.pause();
-                musicBtn.innerText = '🔇 Play';
-            }
-        }
-
-        function goToPage(pageNumber) {
-            document.querySelectorAll('.page').forEach(page => {
-                page.classList.remove('active');
+            // Butang NO
+            document.getElementById('btn-no').addEventListener('click', function() {
+                document.getElementById('love-error').style.display = 'block';
             });
-            document.getElementById('page-' + pageNumber).classList.add('active');
-        }
 
-        function showLoveError() {
-            const errorText = document.getElementById('love-error');
-            errorText.style.display = 'block';
-        }
+            // Kawalan Muzik
+            musicBtn.addEventListener('click', function() {
+                if (music.paused) {
+                    music.play();
+                    musicBtn.innerText = '🎵 Pause';
+                } else {
+                    music.pause();
+                    musicBtn.innerText = '🔇 Play';
+                }
+            });
 
-        function checkPassword() {
-            const correctPassword = "29062026"; 
-            const input = document.getElementById('password-input').value;
-            const passError = document.getElementById('pass-error');
+            // Semak Password
+            document.getElementById('btn-submit-pass').addEventListener('click', function() {
+                const input = document.getElementById('password-input').value.trim();
+                if (input === "29062026") {
+                    document.getElementById('pass-error').style.display = 'none';
+                    showPage(3);
+                } else {
+                    document.getElementById('pass-error').style.display = 'block';
+                }
+            });
 
-            if (input === correctPassword) {
-                passError.style.display = 'none';
-                goToPage(3);
-            } else {
-                passError.style.display = 'block';
-            }
-        }
-
-        document.getElementById('password-input').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                checkPassword();
-            }
-        });
-
-        function openFinalSurprise() {
-            goToPage(4);
-            document.body.classList.add('final-bg');
-            document.getElementById('main-card').classList.add('glass-card');
-            startFloatingEffects();
-        }
-
-        function startFloatingEffects() {
-            const emojis = ['🌸', '🌹', '💕', '❤️', '🌺', '💖', '🌷'];
-            
-            setInterval(() => {
-                const item = document.createElement('div');
-                item.classList.add('floating-item');
+            // Butang NEXT
+            document.getElementById('btn-next').addEventListener('click', function() {
+                showPage(4);
+                document.body.classList.add('final-bg');
+                document.getElementById('main-card').classList.add('glass-card');
                 
+                const emojis = ['🌸', '🌹', '💕', '❤️', '🌺', '💖', '🌷'];
+                setInterval(function() {
+                    const item = document.createElement('div');
+                    item.classList.add('floating-item');
+                    item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    item.style.left = Math.random() * 100 + 'vw';
+                    item.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    item.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    document.body.appendChild(item);
+                    setTimeout(function() { item.remove(); }, 7000);
+                }, 300);
+        
